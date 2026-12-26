@@ -1,0 +1,60 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hardrules"
+version = "0.1.0"
+description = "Rules your AI agent can't skip. Write them in plain English, and code checks them before a tool runs. For agents you build in Python."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Tokenless" }]
+keywords = ["ai", "agents", "llm", "rules", "guardrails", "tools", "safety", "beginner"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+  "Topic :: Software Development :: Libraries",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/tokenlesss/hardrules"
+Issues = "https://github.com/tokenlesss/hardrules/issues"
+Changelog = "https://github.com/tokenlesss/hardrules/blob/main/CHANGELOG.md"
+
+[project.scripts]
+hardrules = "hardrules.__main__:main"
+
+[dependency-groups]
+dev = ["pytest", "ruff", "mypy"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hardrules"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/examples", "/README.md", "/AGENTS.md", "/CHANGELOG.md", "/LICENSE"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 180
+
+[tool.ruff.lint]
+extend-ignore = ["SIM905", "PLC0415"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/hardrules/_usage.py" = ["S110", "BLE001"] # counting must never break a program
