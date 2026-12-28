@@ -2,6 +2,10 @@
 
 You wrote rules for your AI agent, and it broke one anyway. hardrules checks them in code, before a tool runs. You write them in plain English.
 
+<video src="https://github.com/user-attachments/assets/3284efa8-617d-45b1-bd61-10fa2f84bc84" controls width="720">
+  <a href="https://github.com/user-attachments/assets/3284efa8-617d-45b1-bd61-10fa2f84bc84"><img src="https://raw.githubusercontent.com/tokenlesss/hardrules/main/docs/video.png" alt="Watch the video, 50 seconds: an agent breaks its written rules, and hardrules stops it before the tool runs." width="720"></a>
+</video>
+
 ```python
 from hardrules import Rules
 
